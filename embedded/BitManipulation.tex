@@ -1,0 +1,18 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\author{Ibrahim Odeh}
+\begin{document}
+\section{What happens if mode exceeds 15?}
+All bits above 15 are ignored.
+\section{Can you implement a generic function that modifies an arbitrary bit field?}
+See BitFieldManipulation.cpp
+\section{What happens if you shift a 32-bit integer by 32 positions?}
+The integer becomes zero.
+\section{What changes if this register is memory-mapped hardware?}
+Your register must be write-locked or declared atomic, and declared volatile.
+\section{Is a read-modify-write operation always safe on a hardware register?}
+No. Another device or process might modify the value while the original process is modifying the value it read. The original process could then overwrite the value as modified by the other process.
+\end{document}
