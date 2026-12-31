@@ -1,0 +1,2 @@
+add_library(BitFieldManipulation STATIC BitFieldManipulation.cpp)
+add_subdirectory(test)

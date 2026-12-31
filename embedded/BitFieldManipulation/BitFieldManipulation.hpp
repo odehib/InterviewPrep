@@ -1,6 +1,8 @@
 #ifndef BITFIELDMANIPULATION_HPP
 #define BITFIELDMANIPULATION_HPP
 
+#include <cstdint>
+
 uint32_t setMode(uint32_t reg, uint8_t mode);
 uint8_t getClockDivider(uint32_t reg);
 uint32_t setEnabled(uint32_t reg, bool enabled);
