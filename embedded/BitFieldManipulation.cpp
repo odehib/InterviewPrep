@@ -35,28 +35,23 @@ uint32_t setEnabled(uint32_t reg, bool enabled)
 uint32_t setValue(uint32_t reg,
                     uint32_t value,
                     uint8_t len,
-                    uint8_t pos,
+                    uint8_t start_pos,
                     bool& success)
 {
     success = false;
-    if(pos >= 32 || (pos+len) > 32)
+    uint32_t end_pos = start_pos + len;
+    if(start_pos >= 32 || (end_pos) > 32)
     {
         return reg;
     }
 
-    uint32_t mask = 0;
-    for(size_t bit = 0; bit < len; bit++)
-    {
-        mask |= 1 << bit;
-    }
+    const uint32_t mask = len == 32 ? 0xFFFF : ((1 << len) - 1) << pos; // smear bits below len to 1 and shift as necessary
 
-    mask = mask << pos;
     reg &= ~mask;
 
-    value = value << pos;
-    value &= mask;
-
+    value = (value << pos) & mask;
     reg |= value;
+
     success = true;
     return reg;
 }
