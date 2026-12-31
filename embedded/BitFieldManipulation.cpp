@@ -20,8 +20,15 @@ uint8_t getClockDivider(uint32_t reg)
 
 uint32_t setEnabled(uint32_t reg, bool enabled)
 {
-    const uint32_t mask = enabled ? 0x01 : 0;
-    reg |= mask;
+    const uint32_t mask = 0x01;
+    if(enabled)
+    {
+        reg |= mask;
+    }
+    else
+    {
+        reg &= ~mask;
+    }
     return reg;
 }
 
