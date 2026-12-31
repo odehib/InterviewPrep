@@ -3,7 +3,7 @@ uint32_t setMode(uint32_t reg, uint8_t mode)
     const uint32_t mask = 0xF;
     const uint8_t mode_pos = 4;
     const uint32_t shifted_mask = mask << mode_pos;
-    mode |= mask; // set bits 5-8 to 0 so that clock doesn't get overwritten
+    mode &= mask; // set bits 5-8 to 0 so that clock doesn't get overwritten
     const auto mode_long = 0xFFFF & (static_cast<uint32_t>(mode) << mode_pos);
     reg &= ~shifted_mask;
     reg |= mode_long;
