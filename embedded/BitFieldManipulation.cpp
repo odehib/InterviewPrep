@@ -13,11 +13,9 @@ uint32_t setMode(uint32_t reg, uint8_t mode)
 uint8_t getClockDivider(uint32_t reg)
 {
     const uint8_t field_pos = 8;
-    const uint32_t mask = 0xFF << field_pos;
-    reg &= mask;
-    reg = reg >> field_pos;
-    reg &= 0xFF;
-    return static_cast<uint8_t>(reg);
+    uint32_t mask = 0xFF;
+    uint32_t clock_divider = (reg >> field_pos) & mask;
+    return static_cast<uint8_t>(clock_divider);
 }
 
 uint32_t setEnabled(uint32_t reg, bool enabled)
