@@ -6,3 +6,5 @@ target_sources(BitFieldManipulationTests
     test.cpp
 )
 
+add_test(NAME BitFieldManipulationTests COMMAND BitFieldManipulationTests)
+

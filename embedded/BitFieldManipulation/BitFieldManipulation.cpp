@@ -34,6 +34,21 @@ uint32_t setEnabled(uint32_t reg, bool enabled)
     return reg;
 }
 
+uint32_t getArbitraryMask(uint8_t start_pos, uint8_t len, bool& success)
+{
+    success = false;
+    uint32_t end_pos = start_pos + len;
+    if(start_pos >= 32 || (end_pos) > 32)
+    {
+        success = false;
+        return 0;
+    }
+
+    const uint32_t mask = len == 32 ? 0xFFFFFFFF : ((1 << len) - 1) << start_pos; // smear bits below len to 1 and shift as necessary
+    success = true;
+    return mask;
+}
+
 uint32_t setValue(uint32_t reg,
                     uint32_t value,
                     uint8_t len,
@@ -41,19 +56,26 @@ uint32_t setValue(uint32_t reg,
                     bool& success)
 {
     success = false;
-    uint32_t end_pos = start_pos + len;
-    if(start_pos >= 32 || (end_pos) > 32)
-    {
-        return reg;
-    }
-
-    const uint32_t mask = len == 32 ? 0xFFFFFFFF : ((1 << len) - 1) << start_pos; // smear bits below len to 1 and shift as necessary
+    const auto mask = getArbitraryMask(start_pos, len, success);
+    if(!success) return reg;
 
     reg &= ~mask;
 
     value = (value << start_pos) & mask;
     reg |= value;
 
-    success = true;
     return reg;
+}
+
+uint32_t getValue(uint32_t reg,
+                    uint8_t len,
+                    uint8_t start_pos,
+                    bool& success)
+{
+    success = false;
+    const auto mask = getArbitraryMask(start_pos, len, success);
+    if(!success) return reg;
+
+    const uint32_t value = (reg &= mask) >> start_pos;
+    return value;
 }
