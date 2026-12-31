@@ -1,3 +1,5 @@
+#include "BitFieldManipulation.hpp"
+
 uint32_t setMode(uint32_t reg, uint8_t mode)
 {
     const uint32_t mask = 0xF;
@@ -45,11 +47,11 @@ uint32_t setValue(uint32_t reg,
         return reg;
     }
 
-    const uint32_t mask = len == 32 ? 0xFFFF : ((1 << len) - 1) << pos; // smear bits below len to 1 and shift as necessary
+    const uint32_t mask = len == 32 ? 0xFFFFFFFF : ((1 << len) - 1) << start_pos; // smear bits below len to 1 and shift as necessary
 
     reg &= ~mask;
 
-    value = (value << pos) & mask;
+    value = (value << start_pos) & mask;
     reg |= value;
 
     success = true;
